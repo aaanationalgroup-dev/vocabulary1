@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAT Vocabulary Questions</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --background-color: #f8f9fa;
+            --text-color: #343a40;
+            --card-background: #ffffff;
+            --border-color: #dee2e6;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background-color: var(--card-background);
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        h2, h3 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* Forms and Inputs */
+        input[type="text"], select {
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        /* Buttons */
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 11px 20px; /* Slightly adjusted padding */
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        .btn-success:hover {
+            background-color: #1e7e34;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+        }
+        .btn-danger:hover {
+            background-color: #bd2130;
+        }
+
+        /* Quiz Specific Styles */
+        .question-title {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .option {
+            padding: 10px;
+            margin-bottom: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .option:hover {
+            background-color: #e9ecef;
+            border-color: var(--primary-color);
+        }
+
+        .selected {
+            background-color: var(--success-color);
+            color: white;
+            border-color: var(--success-color);
+        }
+
+        .correct {
+            background-color: var(--success-color) !important;
+            color: white;
+        }
+
+        .incorrect {
+            background-color: var(--danger-color) !important;
+            color: white;
+        }
+
+        .hint-box {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 4px;
+            border: 1px solid #ffeeba;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        /* Results Page Styles */
+        .results-summary {
+            font-size: 1.2em;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .incorrect-solution {
+            border: 1px solid var(--danger-color);
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+            background-color: #f8d7da;
+        }
+
+        .solution-math {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        
+        .solution-math p, .solution-math ul, .solution-math ol {
+            margin: 5px 0;
+        }
+        
+        .theory-box {
+            border-left: 5px solid var(--primary-color);
+            padding: 10px;
+            margin: 10px 0;
+            background-color: #f0f8ff;
+        }
+        
+        .tts-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+        .tts-controls select {
+             width: 250px;
+        }
+
+        /* Added style for the highlighted/bolded text in the questions */
+        .highlighted-text {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+    </style>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+</head>
+<body>
+    <header>
+        <h1>SAT Vocabulary Questions</h1>
+    </header>
+
+    <div class="container">
+        <div id="app-container">
+            <div class="card">
+                <h2>Precise Word Choice Strategy</h2>
+                <p>This section focuses on the strategy for solving "Which choice completes the text with the most logical and precise word or phrase?" questions, a key part of the SAT.</p>
+                <input type="text" id="student-name" placeholder="Enter your name" value="">
+                <div class="tts-controls">
+                    <select id="voice-select"></select>
+                    <button onclick="speakContent('home-content-for-tts')">Start Reading</button>
+                </div>
+                <button class="btn-success" onclick="startTest()">Start Practice (20 Questions)</button>
+            </div>
+            
+            <div class="card" id="home-content-for-tts">
+                <h2>The Golden Rule: Context Clues are Key</h2>
+                
+                <div class="theory-box">
+                    <h3>🚀 5-Sentence Strategy Summary</h3>
+                    <p>1. **Find the Clues:** For every vocabulary question, look for words or phrases near the blank that define the needed term.</p>
+                    <p>2. **Synonym or Antonym:** The correct answer will almost always be either a direct **synonym** for a related word/phrase in the text, or a direct **antonym** for a word/phrase that signals a contrast (like "but," "while," or "although").</p>
+                    <p>3. **Check the Relationship:** Use connector words (like "because," "so," "thus" for synonym, or "but," "while," "less" for antonym) to determine the required logical relationship (Support or Contrast).</p>
+                    <p>4. **Avoid Inference:** Never choose an answer based on what *might* be true in the real world; stick only to the explicit evidence provided **in the text**.</p>
+                    <p>5. **Test Your Choice:** Plug your selected word back into the sentence to ensure the entire clause or sentence makes perfect logical and grammatical sense.</p>
+                </div>
+                
+                <hr>
+
+                <h3>Example Analysis 1: Synonym Clue (Location)</h3>
+                
+                <p>The province of Xoconochco was situated on the Pacific coast, hundreds of kilometers southeast of Tenochtitlan, the capital of the Aztec Empire. Because Xoconochco’s location within the empire was so <BLANK>, cacao and other trade goods produced there could reach the capital only after a **long overland journey**.</p>
+                <p>Which choice completes the text with the most logical and precise word or phrase?</p>
+                <p>A) unobtrusive</p>
+                <p>B) concealed (Student’s Choice)</p>
+                <p>C) approximate</p>
+                <p>D) peripheral (Correct Answer)</p>
+
+                <div class="solution-math">
+                    <p><strong>Analysis:</strong> The text gives two supporting facts: 1) Xoconochco was "hundreds of kilometers southeast" of the capital, and 2) trade goods had to make a "**long overland journey**." The word in the blank must be a **synonym** for a location that requires a long journey.</p>
+                    <p><strong>Why D is Correct:</strong> **Peripheral** means "relating to or situated on the edge or periphery of a particular area." Being hundreds of kilometers away and requiring a long journey fits this meaning perfectly.</p>
+                    <p><strong>Why B is Incorrect (Student Error):</strong> **Concealed** (hidden) is tempting, but the text never says the province was secret—it only describes its *distance*. This is a common error: choosing a word based on external knowledge or unsupported inference (e.g., "The Aztecs probably hid their treasures") instead of sticking to the textual evidence ("hundreds of kilometers southeast").</p>
+                </div>
+                
+                <hr>
+
+                <h3>Example Analysis 2: Antonym Clue (Cause/Effect Contrast)</h3>
+
+                <p>Proposals to raise the age at which retirees begin receiving government transfers of funds are generally discussed in terms of the effects on transfer recipients, but Andria Smythe has argued that delaying such transfers could <BLANK> wealth creation among working adults by **lengthening the period** in which they are providing financial support to their nonworking parents.</p>
+                <p>Which choice completes the text with the most logical and precise word or phrase?</p>
+                <p>A) stymie (Correct Answer)</p>
+                <p>B) compound</p>
+                <p>C) disparage</p>
+                <p>D) outstrip (Student’s Choice)</p>
+
+                <div class="solution-math">
+                    <p><strong>Analysis:</strong> The structure is Cause/Effect. The **cause** is "lengthening the period of financial support" (a negative situation for working adults). The blank describes the **effect** on "wealth creation." A negative cause leads to a negative effect, so the blank must mean "hinder" or "impede" (an antonym of "aid" or "foster").</p>
+                    <p><strong>Why A is Correct:</strong> **Stymie** means "to prevent or hinder the progress of." This logically connects the negative cause to the negative effect: lengthening financial support would *hinder* wealth creation.</p>
+                    <p><strong>Why D is Incorrect (Student Error):</strong> **Outstrip** means "to surpass" or "exceed." While this is a strong, positive word, it doesn't fit the context. The lengthening of the burden would *slow down* wealth creation, not *surpass* it. The student likely chose a strong, positive-sounding word without analyzing the cause/effect relationship correctly.</p>
+                </div>
+                
+                <hr>
+                
+                <h3>Example Analysis 3: Antonym Clue (Tone Contrast)</h3>
+
+                <p>Political blogs with conspicuous ideological alignments became an integral component of US media in the early 2000s. While some commentators **lauded** this development, asserting that such blogs had a welcome transparency missing from traditional news, less <BLANK> observers **countered** that such blogs tended to ideological extremes that exacerbated political polarization to problematic levels.</p>
+                <p>Which choice completes the text with the most logical and precise word or phrase?</p>
+                <p>A) sanguine (Correct Answer)</p>
+                <p>B) recalcitrant</p>
+                <p>C) misanthropic</p>
+                <p>D) earnest (Student’s Choice: Blank/Unknown)</p>
+
+                <div class="solution-math">
+                    <p><strong>Analysis:</strong> The contrast signal is "**less**" and "**countered**." The first group "lauded" (praised) the blogs. The second group of "less <BLANK> observers" disagreed with negative criticism. The blank must be an **antonym** for the negative criticism, meaning it must be a word that means "optimistic" or "positive," so that "less optimistic" means they were critical.</p>
+                    <p><strong>Vocabulary Breakdown:</strong></p>
+                    <ul>
+                        <li>**A) Sanguine:** Optimistic or positive, especially in a bad or difficult situation. (Fits the antonym clue: less optimistic observers.)</li>
+                        <li>**B) Recalcitrant:** Uncooperative toward authority.</li>
+                        <li>**C) Misanthropic:** Disliking humankind.</li>
+                        <li>**D) Earnest:** Serious and sincere.</li>
+                    </ul>
+                    <p><strong>Strategy for Unknown Words (Student Error):</strong> If you do not know the words, rely on the **positive/negative tone** and **scope**. The context demands a word related to optimism or approval (positive tone). Words like *misanthropic* and *recalcitrant* are often too extreme or specific for this general context. The student should have guessed based on the best fit for a positive word that, when negated by "less," supports a critical view.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const appContainer = document.getElementById('app-container');
+        let currentPage = 'home';
+        let studentName = '';
+        let currentQuestionIndex = 0;
+        let answers = Array(20).fill(null); 
+
+        // --- TTS and Voice Functions (omitted for brevity, assume they are functional) ---
+        const synth = window.speechSynthesis;
+        let voices = [];
+        let ttsReady = false;
+
+        function populateVoiceList() {
+            voices = synth.getVoices().filter(voice => voice.lang.startsWith('en'));
+            const voiceSelects = document.querySelectorAll('#voice-select');
+            
+            voiceSelects.forEach(voiceSelect => {
+                voiceSelect.innerHTML = '';
+                if (voices.length === 0) {
+                    const option = document.createElement('option');
+                    option.textContent = "No voices loaded (Try refreshing)";
+                    voiceSelect.appendChild(option);
+                    return;
+                }
+                
+                voices.forEach((voice, index) => {
+                    const option = document.createElement('option');
+                    option.textContent = `${voice.name} (${voice.lang})`;
+                    option.setAttribute('data-name', voice.name);
+                    option.value = index;
+                    voiceSelect.appendChild(option);
+                });
+                ttsReady = true;
+            });
+        }
+
+        if (synth.onvoiceschanged !== undefined) {
+            synth.onvoiceschanged = populateVoiceList;
+        } else {
+            setTimeout(populateVoiceList, 100); 
+        }
+
+        function speakContent(elementId) {
+            if (synth.speaking) {
+                synth.cancel();
+                return;
+            }
+            
+            const element = document.getElementById(elementId);
+            if (!element) return;
+
+            // Get text, cleaning up math notation for better reading
+            let text = element.innerText || element.textContent;
+            text = text.replace(/\$/g, ' dollars'); 
+            text = text.replace(/\\pi/g, 'pi');
+            text = text.replace(/\\sqrt/g, ' square root of ');
+            text = text.replace(/\\frac{(\d+)}{(\d+)}/g, (match, p1, p2) => `${p1} divided by ${p2}`);
+            text = text.replace(/\[|\]|\(|\)|\{|\}|\*|_|\\text|\\binom|\\dots|\\cdot|\\le|\\ge|\\times|\\frac|\\pi/g, ' '); 
+            text = text.replace(/\s+/g, ' ').trim();
+
+
+            const voiceSelect = document.getElementById('voice-select');
+            const selectedVoiceIndex = voiceSelect ? voiceSelect.value : 0;
+            const selectedVoice = voices[selectedVoiceIndex];
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.voice = selectedVoice || voices[0];
+            utterance.rate = 1.0;
+            utterance.pitch = 1.0;
+
+            synth.speak(utterance);
+        }
+
+        // --- View Rendering Functions ---
+
+        function typesetMath() {
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+        
+        function startTest() {
+            studentName = document.getElementById('student-name').value || 'Guest Student';
+            currentQuestionIndex = 0;
+            answers = Array(questions.length).fill(null);
+            renderTestPage();
+        }
+
+        function selectAnswer(element, qIndex) {
+            const options = document.querySelectorAll('#options-container .option');
+            options.forEach(opt => opt.classList.remove('selected'));
+
+            element.classList.add('selected');
+            
+            answers[qIndex] = element.getAttribute('data-option');
+        }
+
+        function showHint(qIndex) {
+            const hintBox = document.getElementById(`hint-box-${qIndex}`);
+            if (hintBox) {
+                hintBox.style.display = 'block';
+                typesetMath();
+            }
+        }
+
+        function nextQuestion() {
+            if (answers[currentQuestionIndex] === null) {
+                alert("Please select an answer before moving to the next question.");
+                return;
+            }
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                renderTestPage();
+            } else if (currentQuestionIndex === questions.length - 1) {
+                renderResultsPage();
+            }
+        }
+        
+        function retakeTest() {
+            currentPage = 'home';
+            currentQuestionIndex = 0;
+            answers = Array(questions.length).fill(null);
+            renderHomePage();
+        }
+        
+        function renderHomePage() {
+            appContainer.innerHTML = `
+                <div class="card">
+                    <h2>Precise Word Choice Strategy</h2>
+                    <p>This section focuses on the strategy for solving "Which choice completes the text with the most logical and precise word or phrase?" questions, a key part of the SAT.</p>
+                    <input type="text" id="student-name" placeholder="Enter your name" value="${studentName}">
+                    <div class="tts-controls">
+                        <select id="voice-select"></select>
+                        <button onclick="speakContent('home-content-for-tts')">Start Reading</button>
+                    </div>
+                    <button class="btn-success" onclick="startTest()">Start Practice (${questions.length} Questions)</button>
+                </div>
+                
+                <div class="card" id="home-content-for-tts">
+                    <h2>The Golden Rule: Context Clues are Key</h2>
+                    
+                    <div class="theory-box">
+                        <h3>🚀 5-Sentence Strategy Summary</h3>
+                        <p>1. **Find the Clues:** For every vocabulary question, look for words or phrases near the blank that define the needed term.</p>
+                        <p>2. **Synonym or Antonym:** The correct answer will almost always be either a direct **synonym** for a related word/phrase in the text, or a direct **antonym** for a word/phrase that signals a contrast (like "but," "while," or "although").</p>
+                        <p>3. **Check the Relationship:** Use connector words (like "because," "so," "thus" for synonym, or "but," "while," "less" for antonym) to determine the required logical relationship (Support or Contrast).</p>
+                        <p>4. **Avoid Inference:** Never choose an answer based on what *might* be true in the real world; stick only to the explicit evidence provided **in the text**.</p>
+                        <p>5. **Test Your Choice:** Plug your selected word back into the sentence to ensure the entire clause or sentence makes perfect logical and grammatical sense.</p>
+                    </div>
+                    
+                    <hr>
+
+                    <h3>Example Analysis 1: Synonym Clue (Location)</h3>
+                    
+                    <p>The province of Xoconochco was situated on the Pacific coast, hundreds of kilometers southeast of Tenochtitlan, the capital of the Aztec Empire. Because Xoconochco’s location within the empire was so <BLANK>, cacao and other trade goods produced there could reach the capital only after a **long overland journey**.</p>
+                    <p>Which choice completes the text with the most logical and precise word or phrase?</p>
+                    <p>A) unobtrusive</p>
+                    <p>B) concealed (Student’s Choice)</p>
+                    <p>C) approximate</p>
+                    <p>D) peripheral (Correct Answer)</p>
+
+                    <div class="solution-math">
+                        <p><strong>Analysis:</strong> The text gives two supporting facts: 1) Xoconochco was "hundreds of kilometers southeast" of the capital, and 2) trade goods had to make a "**long overland journey**." The word in the blank must be a **synonym** for a location that requires a long journey.</p>
+                        <p><strong>Why D is Correct:</strong> **Peripheral** means "relating to or situated on the edge or periphery of a particular area." Being hundreds of kilometers away and requiring a long journey fits this meaning perfectly.</p>
+                        <p><strong>Why B is Incorrect (Student Error):</strong> **Concealed** (hidden) is tempting, but the text never says the province was secret—it only describes its *distance*. This is a common error: choosing a word based on external knowledge or unsupported inference (e.g., "The Aztecs probably hid their treasures") instead of sticking to the textual evidence ("hundreds of kilometers southeast").</p>
+                    </div>
+                    
+                    <hr>
+
+                    <h3>Example Analysis 2: Antonym Clue (Cause/Effect Contrast)</h3>
+
+                    <p>Proposals to raise the age at which retirees begin receiving government transfers of funds are generally discussed in terms of the effects on transfer recipients, but Andria Smythe has argued that delaying such transfers could <BLANK> wealth creation among working adults by **lengthening the period** in which they are providing financial support to their nonworking parents.</p>
+                    <p>Which choice completes the text with the most logical and precise word or phrase?</p>
+                    <p>A) stymie (Correct Answer)</p>
+                    <p>B) compound</p>
+                    <p>C) disparage</p>
+                    <p>D) outstrip (Student’s Choice)</p>
+
+                    <div class="solution-math">
+                        <p><strong>Analysis:</strong> The structure is Cause/Effect. The **cause** is "lengthening the period of financial support" (a negative situation for working adults). The blank describes the **effect** on "wealth creation." A negative cause leads to a negative effect, so the blank must mean "hinder" or "impede" (an antonym of "aid" or "foster").</p>
+                        <p><strong>Why A is Correct:</strong> **Stymie** means "to prevent or hinder the progress of." This logically connects the negative cause to the negative effect: lengthening financial support would *hinder* wealth creation.</p>
+                        <p><strong>Why D is Incorrect (Student Error):</strong> **Outstrip** means "to surpass" or "exceed." While this is a strong, positive word, it doesn't fit the context. The lengthening of the burden would *slow down* wealth creation, not *surpass* it. The student likely chose a strong, positive-sounding word without analyzing the cause/effect relationship correctly.</p>
+                    </div>
+                    
+                    <hr>
+                    
+                    <h3>Example Analysis 3: Antonym Clue (Tone Contrast)</h3>
+
+                    <p>Political blogs with conspicuous ideological alignments became an integral component of US media in the early 2000s. While some commentators **lauded** this development, asserting that such blogs had a welcome transparency missing from traditional news, less <BLANK> observers **countered** that such blogs tended to ideological extremes that exacerbated political polarization to problematic levels.</p>
+                    <p>Which choice completes the text with the most logical and precise word or phrase?</p>
+                    <p>A) sanguine (Correct Answer)</p>
+                    <p>B) recalcitrant</p>
+                    <p>C) misanthropic</p>
+                    <p>D) earnest (Student’s Choice: Blank/Unknown)</p>
+
+                    <div class="solution-math">
+                        <p><strong>Analysis:</strong> The contrast signal is "**less**" and "**countered**." The first group "lauded" (praised) the blogs. The second group of "less <BLANK> observers" disagreed with negative criticism. The blank must be an **antonym** for the negative criticism, meaning it must be a word that means "optimistic" or "positive," so that "less optimistic" means they were critical.</p>
+                        <p><strong>Vocabulary Breakdown:</strong></p>
+                        <ul>
+                            <li>**A) Sanguine:** Optimistic or positive, especially in a bad or difficult situation. (Fits the antonym clue: less optimistic observers.)</li>
+                            <li>**B) Recalcitrant:** Uncooperative toward authority.</li>
+                            <li>**C) Misanthropic:** Disliking humankind.</li>
+                            <li>**D) Earnest:** Serious and sincere.</li>
+                        </ul>
+                        <p><strong>Strategy for Unknown Words (Student Error):</strong> If you do not know the words, rely on the **positive/negative tone** and **scope**. The context demands a word related to optimism or approval (positive tone). Words like *misanthropic* and *recalcitrant* are often too extreme or specific for this general context. The student should have guessed based on the best fit for a positive word that, when negated by "less," supports a critical view.</p>
+                    </div>
+                </div>
+            `;
+            populateVoiceList();
+            typesetMath();
+        }
+
+        function renderTestPage() {
+            currentPage = 'test';
+            const q = questions[currentQuestionIndex];
+            const qNum = currentQuestionIndex + 1;
+            const totalQuestions = questions.length;
+            const selectedAnswer = answers[currentQuestionIndex];
+            
+            // Function to safely inject question text and wrap the bolded sentence
+            function formatQuestionText(text) {
+                // Replace the blank in the sentence with an underline for display
+                const sentenceWithBlank = text.replace(/<BLANK>/g, ' ______ ');
+
+                return `
+                    <p><strong>Text:</strong></p>
+                    <p>${sentenceWithBlank}</p>
+                    <p>Which choice completes the text with the most logical and precise word or phrase?</p>
+                `;
+            }
+
+            appContainer.innerHTML = `
+                <div class="card">
+                    <h2>Practice Question ${qNum} of ${totalQuestions}</h2>
+                    <p>Student: **${studentName}**</p>
+                    <div class="tts-controls">
+                        <select id="voice-select"></select>
+                        <button onclick="speakContent('question-content')">Read Question</button>
+                    </div>
+                    <div id="question-content">
+                        <div class="question-title">${q.qType}</div>
+                        ${formatQuestionText(q.qPassage)}
+                        <div id="options-container">
+                            ${q.options.map((option, index) => `
+                                <div class="option ${selectedAnswer === option.charAt(0) ? 'selected' : ''}" 
+                                     data-option="${option.charAt(0)}" 
+                                     onclick="selectAnswer(this, ${currentQuestionIndex})">
+                                    ${option}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div id="hint-box-${currentQuestionIndex}" class="hint-box">
+                        <p><strong>Hint:</strong></p>
+                        <p>${q.hint}</p>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button class="btn-secondary" onclick="showHint(${currentQuestionIndex})">Hint</button>
+                        <button class="btn-success" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            `;
+            populateVoiceList(); 
+            typesetMath();
+        }
+
+        function renderResultsPage() {
+            currentPage = 'results';
+            let correctCount = 0;
+            const incorrectSolutions = [];
+
+            questions.forEach((q, index) => {
+                const studentAnswer = answers[index];
+                const isCorrect = studentAnswer === q.correct;
+                if (isCorrect) {
+                    correctCount++;
+                } else {
+                    incorrectSolutions.push({
+                        qNum: index + 1,
+                        qType: q.qType,
+                        questionPassage: q.qPassage.replace('<BLANK>', ' ______ '),
+                        studentAnswer: studentAnswer ? studentAnswer : 'N/A',
+                        correctAnswer: q.correct,
+                        solution: q.solution
+                    });
+                }
+            });
+
+            const totalQuestions = questions.length;
+            const reportText = `
+                <div class="results-summary">
+                    <h2>Analysis Report for ${studentName}</h2>
+                    <p>You have completed the practice! You demonstrated excellent focus and diligence in your studies.</p>
+                    <p>You answered **${correctCount}** out of ${totalQuestions} questions correctly.</p>
+                </div>
+                
+                ${incorrectSolutions.length > 0 ? `
+                    <h3>Review of Incorrect Answers</h3>
+                    <p>Please carefully review the solutions for the problems you missed. Use this as an opportunity to reinforce your understanding of the vocabulary and context clues.</p>
+                    <div id="incorrect-solutions-list">
+                    ${incorrectSolutions.map(item => `
+                        <div class="incorrect-solution">
+                            <h4>Question ${item.qNum} (${item.qType})</h4>
+                            <p><strong>Sentence:</strong> ${item.questionPassage}</p>
+                            <p><strong>Your Answer:</strong> Option ${item.studentAnswer}</p>
+                            <p><strong>Correct Answer:</strong> Option ${item.correctAnswer} (Correct Word)</p>
+                            <p><strong>Detailed Solution:</strong></p>
+                            <div class="solution-math">${item.solution}</div>
+                        </div>
+                    `).join('')}
+                    </div>
+                ` : `
+                    <h3>Perfect Score!</h3>
+                    <p>You answered all questions correctly. Exceptional work! You have mastered the vocabulary context clue strategy!</p>
+                `}
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn-primary" onclick="retakeTest()">Retake Practice</button>
+                </div>
+            `;
+
+            appContainer.innerHTML = `<div class="card" id="results-report">${reportText}</div>`;
+            typesetMath();
+        }
+
+
+        // Questions data (20 Vocabulary Questions)
+        const questions = [
+            // Q1: Antonym (Haphazard -> Methodical)
+            { 
+                qType: "1. Precise Word Choice",
+                qPassage: "Despite the initial team's efforts, the process of documenting the archaeological site was criticized for being too **haphazard**; future research, however, implemented a structured and <BLANK> approach, meticulously recording the location and condition of every artifact found in the excavation pit.",
+                options: ["A) transient", "B) methodical", "C) discordant", "D) ambivalent"], 
+                hint: "The word in the blank contrasts with 'haphazard' and is supported by 'structured' and 'meticulously recording.'", 
+                solution: "The contrast word 'however' signals that the blank must be the opposite (antonym) of 'haphazard' (random/unplanned). The clues 'structured' and 'meticulously recording' support the choice. **Methodical** means performed in a systematic or orderly way. Correct Answer: B", 
+                correct: 'B' 
+            },
+            // Q2: Synonym (Transitory -> Ephemeral)
+            { 
+                qType: "2. Precise Word Choice",
+                qPassage: "The renowned novelist, whose work often explores themes of mortality and change, emphasized the **transitory** nature of human achievement, suggesting that even the grandest monuments and most celebrated victories are ultimately <BLANK> and destined to fade from memory over the span of millennia.",
+                options: ["A) perpetual", "B) resilient", "C) ephemeral", "D) ubiquitous"], 
+                hint: "The word in the blank is a synonym for 'transitory' and 'destined to fade.'", 
+                solution: "The phrases 'transitory nature' and 'destined to fade' are strong clues for the meaning of the blank. **Ephemeral** means lasting for a very short time, which is a perfect synonym for transitory. Correct Answer: C", 
+                correct: 'C' 
+            },
+            // Q3: Antonym (Extolled -> Deride)
+            { 
+                qType: "3. Precise Word Choice",
+                qPassage: "While early reviews universally **extolled** the film director's innovative use of light and shadow, the retrospective analysis by critics focused on its shallow narrative and overreliance on special effects, leading many to <BLANK> the movie as a technical marvel but a storytelling failure.",
+                options: ["A) scrutinize", "B) deride", "C) sanction", "D) articulate"], 
+                hint: "The contrast word 'While' suggests the blank is the opposite of 'extolled' (praised) and relates to 'focused on its shallow narrative.'", 
+                solution: "The contrast established by 'While' requires an antonym for 'extolled' (praised). The analysis that follows is negative ('shallow narrative'). **Deride** means to express contempt for; ridicule. Correct Answer: B", 
+                correct: 'B' 
+            },
+            // Q4: Synonym (Clarity -> Lucid)
+            { 
+                qType: "4. Precise Word Choice",
+                qPassage: "The professor insisted on writing her lecture notes with absolute **clarity**, avoiding academic jargon where possible, because she believed that the complex scientific concepts could only be understood by undergraduates if the presentation remained <BLANK> and easily accessible to all.",
+                options: ["A) abstruse", "B) convoluted", "C) tenuous", "D) lucid"], 
+                hint: "The blank is supported by 'clarity,' 'avoiding academic jargon,' and 'easily accessible.'", 
+                solution: "The conjunction 'because' signals that the blank is a synonym for the quality the professor sought: 'clarity,' and 'easily accessible.' **Lucid** means expressed clearly; easy to understand. Correct Answer: D", 
+                correct: 'D' 
+            },
+            // Q5: Antonym (Dogmatic -> Flexible)
+            { 
+                qType: "5. Precise Word Choice",
+                qPassage: "The company's outdated policy on remote work was criticized for being too **dogmatic** and rigid, a stance that ultimately alienated younger employees who sought a more <BLANK> schedule that could accommodate their varied personal commitments and changing lifestyles.",
+                options: ["A) stringent", "B) protracted", "C) flexible", "D) fervent"], 
+                hint: "The word in the blank is the opposite of 'rigid' and must accommodate 'varied personal commitments.'", 
+                solution: "The policy is described as 'rigid' and 'dogmatic,' leading to criticism. The younger employees sought a schedule that could 'accommodate' their needs, meaning the blank must be the antonym of rigid. **Flexible** means capable of bending easily without breaking, or easily modified to respond to altered circumstances. Correct Answer: C", 
+                correct: 'C' 
+            },
+            // Q6: Synonym (Poverty -> Destitution)
+            { 
+                qType: "6. Precise Word Choice",
+                qPassage: "The investigative report revealed that vast stretches of the city were struggling with extreme **poverty**, documenting cases of families suffering from severe food insecurity and <BLANK> that was largely hidden from the affluent residents living in the downtown high-rises.",
+                options: ["A) affluence", "B) complacency", "C) inertia", "D) destitution"], 
+                hint: "The word in the blank is a synonym for 'extreme poverty' and 'severe food insecurity.'", 
+                solution: "The text provides multiple synonyms: 'extreme poverty' and 'severe food insecurity.' **Destitution** means poverty so extreme that one lacks the means to provide for oneself. Correct Answer: D", 
+                correct: 'D' 
+            },
+            // Q7: Antonym (Encouraged -> Deterred)
+            { 
+                qType: "7. Precise Word Choice",
+                qPassage: "The government’s new tax incentives were designed to **encourage** small businesses to invest in green technology, but complicated application procedures and excessive bureaucracy ultimately <BLANK> many entrepreneurs from taking advantage of the subsidies.",
+                options: ["A) spurred", "B) deterred", "C) bolstered", "D) facilitated"], 
+                hint: "The word 'but' signals that the bureaucracy had the opposite effect of 'encourage.'", 
+                solution: "The conjunction 'but' indicates a contrast between the government's intent ('encourage') and the actual effect of the bureaucracy. The blank must be an antonym for encourage. **Deterred** means discouraged from doing something. Correct Answer: B", 
+                correct: 'B' 
+            },
+            // Q8: Synonym (Secretive -> Clandestine)
+            { 
+                qType: "8. Precise Word Choice",
+                qPassage: "The political faction maintained a **secretive** operation for years, conducting its fundraising and strategizing activities with such <BLANK> precision that federal investigators were unable to uncover any evidence of illicit behavior until a whistleblower came forward.",
+                options: ["A) conspicuous", "B) sporadic", "C) facile", "D) clandestine"], 
+                hint: "The word in the blank is a synonym for 'secretive' and is supported by the fact that investigators were 'unable to uncover any evidence.'", 
+                solution: "The sentence states the operation was 'secretive' and the investigators could not uncover it. **Clandestine** means kept secret or done secretively, especially because illicit. Correct Answer: D", 
+                correct: 'D' 
+            },
+            // Q9: Antonym (Inflated -> Concise)
+            { 
+                qType: "9. Precise Word Choice",
+                qPassage: "Critics panned the politician's acceptance speech as overly **inflated** and verbose, arguing that a more <BLANK> statement, one focused only on the most essential points, would have resonated better with the electorate.",
+                options: ["A) eloquent", "B) convoluted", "C) concise", "D) protracted"], 
+                hint: "The blank is the opposite of 'inflated and verbose' and is described as being 'focused only on the most essential points.'", 
+                solution: "The blank is the antonym of 'overly inflated and verbose.' The clue 'focused only on the most essential points' is a synonym for the blank. **Concise** means giving a lot of information clearly and in a few words. Correct Answer: C", 
+                correct: 'C' 
+            },
+            // Q10: Synonym (Disagreement -> Dissent)
+            { 
+                qType: "10. Precise Word Choice",
+                qPassage: "Despite the chairman's attempts to maintain a unified front, the board meeting was dominated by open **disagreement**, with several members expressing <BLANK> over the proposed merger, leading to a prolonged and ultimately unsuccessful vote.",
+                options: ["A) accord", "B) apathy", "C) dissent", "D) assent"], 
+                hint: "The word in the blank is a synonym for 'open disagreement' and is supported by the 'unsuccessful vote.'", 
+                solution: "The context describes a meeting dominated by 'open disagreement,' which led to an 'unsuccessful vote.' **Dissent** means the expression or holding of opinions contrary to those previously, commonly, or officially expressed. Correct Answer: C", 
+                correct: 'C' 
+            },
+            // Q11: Antonym (Transient -> Permanent)
+            { 
+                qType: "11. Precise Word Choice",
+                qPassage: "The nomadic tribe viewed their settlements as merely **transient** locations, temporary stops on a generational journey, whereas the neighboring farming community established a <BLANK> presence in the river valley, building stone structures intended to last for centuries.",
+                options: ["A) permanent", "B) ephemeral", "C) mutable", "D) erratic"], 
+                hint: "The word 'whereas' signals contrast. The blank must be the opposite of 'transient' and be supported by 'building stone structures intended to last for centuries.'", 
+                solution: "The contrast word 'whereas' requires the blank to be an antonym for 'transient' and 'temporary.' The structures were intended to 'last for centuries.' **Permanent** means lasting or remaining unchanged indefinitely. Correct Answer: A", 
+                correct: 'A' 
+            },
+            // Q12: Synonym (Unwavering -> Resolute)
+            { 
+                qType: "12. Precise Word Choice",
+                qPassage: "When faced with seemingly insurmountable obstacles during the mountain climbing expedition, the team leader demonstrated **unwavering** commitment and a <BLANK> will, refusing to abandon the mission even as the weather conditions worsened dramatically.",
+                options: ["A) fluctuating", "B) tentative", "C) irresolute", "D) resolute"], 
+                hint: "The blank is a synonym for 'unwavering commitment' and is supported by 'refusing to abandon the mission.'", 
+                solution: "The leader showed 'unwavering' commitment and a 'refusing to abandon' attitude, indicating persistence. **Resolute** means admirably purposeful, determined, and unwavering. Correct Answer: D", 
+                correct: 'D' 
+            },
+            // Q13: Antonym (Ambiguous -> Explicit)
+            { 
+                qType: "13. Precise Word Choice",
+                qPassage: "The contract terms were criticized by the legal team for being highly **ambiguous**, leaving too much room for interpretation; they demanded that the language be revised to be more <BLANK>, with every responsibility and deadline clearly defined.",
+                options: ["A) obscure", "B) nebulous", "C) explicit", "D) equivocal"], 
+                hint: "The blank is the opposite of 'ambiguous' and is supported by the phrase 'clearly defined.'", 
+                solution: "The text criticizes the terms for being 'ambiguous' and demands they be 'clearly defined.' The blank must be an antonym for ambiguous and a synonym for clearly defined. **Explicit** means stated clearly and in detail, leaving no room for confusion or doubt. Correct Answer: C", 
+                correct: 'C' 
+            },
+            // Q14: Synonym (Generosity -> Benevolence)
+            { 
+                qType: "14. Precise Word Choice",
+                qPassage: "The philanthropist's **generosity** was legendary in the community; her numerous acts of <BLANK> included funding the construction of the new public library and establishing an endowment for local art programs.",
+                options: ["A) parsimony", "B) avarice", "C) antagonism", "D) benevolence"], 
+                hint: "The blank is a synonym for 'generosity' and describes the funding and establishing of programs.", 
+                solution: "The blank is a synonym for 'generosity,' evidenced by the funding and establishing of public programs. **Benevolence** means the quality of being well meaning; kindness. Correct Answer: D", 
+                correct: 'D' 
+            },
+            // Q15: Antonym (Frivolous -> Essential)
+            { 
+                qType: "15. Precise Word Choice",
+                qPassage: "The budget committee decided to eliminate all **frivolous** expenditures, such as office decorations and lavish catering, arguing that only <BLANK> purchases, like new computer systems and vital training programs, should be approved in the current fiscal year.",
+                options: ["A) superfluous", "B) peripheral", "C) trifling", "D) essential"], 
+                hint: "The blank is the opposite of 'frivolous' and is supported by 'vital training programs' and 'new computer systems.'", 
+                solution: "The committee eliminated 'frivolous' (unnecessary) items, meaning the remaining approved purchases (like 'vital training programs') must be the opposite. **Essential** means absolutely necessary or important. Correct Answer: D", 
+                correct: 'D' 
+            },
+            // Q16: Synonym (Praise -> Laud)
+            { 
+                qType: "16. Precise Word Choice",
+                qPassage: "In her acceptance speech, the young scientist went out of her way to **praise** her mentor, describing how the senior researcher had provided invaluable guidance and deserved to be <BLANK> for her foundational work in the field of quantum physics.",
+                options: ["A) decry", "B) marginalize", "C) laud", "D) undermine"], 
+                hint: "The blank is a synonym for 'praise' and relates to the mentor 'deserved to be' honored for her work.", 
+                solution: "The blank must be a synonym for 'praise' and 'deserved' honor. **Laud** means to praise (a person or their achievements) highly, especially in a public context. Correct Answer: C", 
+                correct: 'C' 
+            },
+            // Q17: Antonym (Rare -> Ubiquitous)
+            { 
+                qType: "17. Precise Word Choice",
+                qPassage: "While the sighting of the blue-winged warbler used to be a **rare** event in the northeastern forests, recent shifts in climate have led to its migratory routes changing, making the bird an increasingly <BLANK> sight for local birdwatchers.",
+                options: ["A) sparse", "B) elusive", "C) ubiquitous", "D) exceptional"], 
+                hint: "The word 'While' signals contrast. The blank is the opposite of 'rare' and is due to migratory changes making it 'increasingly' seen.", 
+                solution: "The conjunction 'While' contrasts the bird's former 'rare' status with its current status. 'Increasingly' suggests the opposite of rare. **Ubiquitous** means present, appearing, or found everywhere. Correct Answer: C", 
+                correct: 'C' 
+            },
+            // Q18: Synonym (Calmness -> Placid)
+            { 
+                qType: "18. Precise Word Choice",
+                qPassage: "The veteran negotiator maintained an aura of complete **calmness** throughout the tense discussion; her <BLANK> demeanor was crucial in de-escalating the conflict and guiding both parties toward a reasonable compromise.",
+                options: ["A) volatile", "B) turbulent", "C) belligerent", "D) placid"], 
+                hint: "The blank is a synonym for 'complete calmness' and was helpful in 'de-escalating the conflict.'", 
+                solution: "The blank is a synonym for 'complete calmness' and describes the demeanor used to 'de-escalate the conflict.' **Placid** means (of a person or animal) not easily upset or excited. Correct Answer: D", 
+                correct: 'D' 
+            },
+            // Q19: Antonym (Vigorous -> Languid)
+            { 
+                qType: "19. Precise Word Choice",
+                qPassage: "The athlete’s performance in the first half of the marathon was remarkably **vigorous**, but by the 20-mile mark, his pace had become noticeably <BLANK>, suggesting that he had expended too much energy too early in the race.",
+                options: ["A) fervent", "B) resilient", "C) languid", "D) ardent"], 
+                hint: "The word 'but' signals contrast. The blank must be the opposite of 'vigorous' and is described as having 'expended too much energy.'", 
+                solution: "The contrast word 'but' requires the blank to be the opposite of 'vigorous' (strong/energetic). The reason is that he 'expended too much energy.' **Languid** means slow and relaxed or disinclined to exert effort. Correct Answer: C", 
+                correct: 'C' 
+            },
+            // Q20: Synonym (Harmful -> Detrimental)
+            { 
+                qType: "20. Precise Word Choice",
+                qPassage: "Critics argued that the company’s new manufacturing process was **harmful** to the local environment, pointing to evidence that the untreated runoff from the factory was <BLANK> to the health of the river's fish and plant populations.",
+                options: ["A) salutary", "B) beneficial", "C) advantageous", "D) detrimental"], 
+                hint: "The blank is a synonym for 'harmful' and is supported by the negative effect on the river's health.", 
+                solution: "The blank must be a synonym for 'harmful' and the negative effect on the river's health. **Detrimental** means tending to cause harm. Correct Answer: D", 
+                correct: 'D' 
+            }
+        ];
+
+        // Call renderHomePage to load the new content on initial page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHomePage();
+        });
+
+    </script>
+</body>
+</html>
